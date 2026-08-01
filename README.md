@@ -6,7 +6,7 @@
 
 Built for the **IBM AI Builders Challenge — July: Creative Industries**.
 
-[Demo Video](#) · [GitHub Repo](#)
+[Demo Video](#https://www.youtube.com/watch?v=8Fcpz26etSQ) 
 
 ---
 
