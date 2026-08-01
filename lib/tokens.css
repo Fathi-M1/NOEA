@@ -1,0 +1,61 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOEA Design Tokens
+   Single source of truth for the brand's visual language.
+
+   COLOR PALETTE
+   ─────────────
+   Built around two poles — Ink (dark) and Bone (warm light) — with a single
+   chromatic accent (Verdigris) and one reserved ceremonial color (Plum,
+   used exclusively for Signature-related UI moments, nowhere else).
+
+   TYPOGRAPHY ROLES
+   ─────────────────
+   Display  — Playfair Display: serif with real character. Used only at the
+              biggest headline scale. Sparingly. Never for body copy or UI.
+   Body/UI  — Inter: clean humanist sans. Carries almost everything.
+   Utility  — JetBrains Mono: technical metadata, small labels, numbers.
+              Used sparingly for mono-spaced detail moments.
+═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Color: Ink pole ──────────────────────────────────────────────────── */
+  --noea-ink:          #14151C;   /* dark background */
+  --noea-ink-surface:  #1F212B;   /* cards / panels on dark */
+  --noea-ink-border:   #2C2E3A;   /* subtle dividers on dark */
+  --noea-ink-text:     #EDE7DA;   /* warm off-white — text on Ink */
+  --noea-ink-muted:    #8A8796;   /* secondary text on Ink */
+
+  /* ── Color: Bone pole ────────────────────────────────────────────────── */
+  --noea-bone:         #F3EEE4;   /* warm light surface / sections */
+  --noea-bone-raised:  #FDFAF5;   /* slightly lighter — card on bone */
+  --noea-bone-border:  #DDD8CE;   /* dividers on bone */
+  --noea-bone-text:    #201D1A;   /* charcoal — text on bone */
+  --noea-bone-muted:   #7A756E;   /* secondary text on bone */
+
+  /* ── Color: Accent ───────────────────────────────────────────────────── */
+  --noea-verdigris:         #4F7A6C;   /* primary — buttons, links, active states */
+  --noea-verdigris-hover:   #3D6358;   /* darker on hover */
+  --noea-verdigris-light:   #E8F0EE;   /* tint for backgrounds */
+  --noea-verdigris-text:    #FFFFFF;   /* text on verdigris fill */
+
+  /* ── Color: Signature (Plum) — RESERVED ─────────────────────────────── */
+  /* Use ONLY for Signature-related UI: the panel, the save button,        */
+  /* strength meter, observation cards. Never elsewhere.                   */
+  --noea-plum:              #6B3552;   /* Signature accent */
+  --noea-plum-hover:        #582B43;   /* darker on hover */
+  --noea-plum-light:        #F5ECF0;   /* tint for Signature backgrounds */
+  --noea-plum-text:         #FFFFFF;   /* text on plum fill */
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Inter', system-ui, sans-serif;
+  --font-utility:  'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Spacing scale (landing page rhythm) ────────────────────────────── */
+  --noea-section-y:   clamp(5rem, 10vw, 9rem);
+  --noea-container:   72rem;   /* 1152px max content width */
+
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --noea-ease:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --noea-duration:    200ms;
+}

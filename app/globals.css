@@ -1,0 +1,831 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../lib/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* ── Typography ─────────────────────────────────────────── */
+  /* Geist variable kept as fallback if ever re-added;       */
+  /* --font-inter is now the active body/UI face.            */
+  --font-sans:    var(--font-inter);
+  --font-mono:    var(--font-jb-mono);
+  --font-display: var(--font-playfair);
+  /* Legacy alias — keeps existing Tailwind `font-heading` usage working */
+  --font-heading: var(--font-inter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NOEA Design Tokens — Light mode
+   Philosophy: warm near-white background, near-black foreground, generous
+   spacing. No chrome. No gradients. Typography does the work.
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Surface */
+  --background:         oklch(0.985 0.003 80);   /* warm off-white, not pure white */
+  --foreground:         oklch(0.13  0     0);    /* near-black */
+
+  /* Card / popover — slightly lighter than bg */
+  --card:               oklch(1     0     0);
+  --card-foreground:    oklch(0.13  0     0);
+  --popover:            oklch(1     0     0);
+  --popover-foreground: oklch(0.13  0     0);
+
+  /* Primary — dark fill, light text */
+  --primary:            oklch(0.145 0     0);
+  --primary-foreground: oklch(0.985 0     0);
+
+  /* Secondary / muted */
+  --secondary:          oklch(0.96  0.002 80);
+  --secondary-foreground: oklch(0.25 0    0);
+  --muted:              oklch(0.96  0.002 80);
+  --muted-foreground:   oklch(0.52  0     0);
+
+  /* Accent — same as muted */
+  --accent:             oklch(0.96  0.002 80);
+  --accent-foreground:  oklch(0.145 0     0);
+
+  /* Destructive */
+  --destructive:        oklch(0.56  0.22  27);
+
+  /* Borders — subtle warm */
+  --border:             oklch(0.9   0.003 80);
+  --input:              oklch(0.9   0.003 80);
+  --ring:               oklch(0.7   0     0);
+
+  /* Radius — slightly rounder feels friendlier */
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar:                      oklch(0.975 0.003 80);
+  --sidebar-foreground:           oklch(0.13  0     0);
+  --sidebar-primary:              oklch(0.145 0     0);
+  --sidebar-primary-foreground:   oklch(0.985 0     0);
+  --sidebar-accent:               oklch(0.96  0.002 80);
+  --sidebar-accent-foreground:    oklch(0.145 0     0);
+  --sidebar-border:               oklch(0.9   0.003 80);
+  --sidebar-ring:                 oklch(0.7   0     0);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Dark mode — deep warm charcoal, not pure black
+───────────────────────────────────────────────────────────────────────────── */
+.dark {
+  --background:         oklch(0.135 0.004 255); /* very dark blue-tinted charcoal */
+  --foreground:         oklch(0.96  0     0);
+
+  --card:               oklch(0.175 0.004 255);
+  --card-foreground:    oklch(0.96  0     0);
+  --popover:            oklch(0.175 0.004 255);
+  --popover-foreground: oklch(0.96  0     0);
+
+  --primary:            oklch(0.92  0     0);
+  --primary-foreground: oklch(0.175 0.004 255);
+
+  --secondary:          oklch(0.23  0.004 255);
+  --secondary-foreground: oklch(0.96 0    0);
+  --muted:              oklch(0.23  0.004 255);
+  --muted-foreground:   oklch(0.65  0     0);
+
+  --accent:             oklch(0.23  0.004 255);
+  --accent-foreground:  oklch(0.96  0     0);
+
+  --destructive:        oklch(0.68  0.19  22);
+  --border:             oklch(1     0     0 / 9%);
+  --input:              oklch(1     0     0 / 13%);
+  --ring:               oklch(0.50  0     0);
+
+  --sidebar:                    oklch(0.175 0.004 255);
+  --sidebar-foreground:         oklch(0.96  0     0);
+  --sidebar-primary:            oklch(0.48  0.24  264);
+  --sidebar-primary-foreground: oklch(0.96  0     0);
+  --sidebar-accent:             oklch(0.23  0.004 255);
+  --sidebar-accent-foreground:  oklch(0.96  0     0);
+  --sidebar-border:             oklch(1     0     0 / 9%);
+  --sidebar-ring:               oklch(0.50  0     0);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Base layer
+───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Utilities
+───────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Page-level fade-in — applied to PageShell children */
+  .page-enter {
+    animation: pageEnter 0.22s ease-out both;
+  }
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Subtle image skeleton shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.92 0.002 80) 0%,
+      oklch(0.96 0.003 80) 50%,
+      oklch(0.92 0.002 80) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+
+  /* Scrollbar — minimal */
+  ::-webkit-scrollbar       { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: oklch(0.82 0 0); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(0.65 0 0); }
+
+  /* ── Ken Burns — hero background ────────────────────────────────────── */
+  /* scale 1.0 → 1.04 over 20s, linear, infinite alternate.               */
+  /* Imperceptible as motion — felt as depth only.                         */
+  .ken-burns {
+    animation: kenBurns 20s linear infinite alternate;
+    transform-origin: center center;
+  }
+  @keyframes kenBurns {
+    from { transform: scale(1.0); }
+    to   { transform: scale(1.04); }
+  }
+
+  /* ── Signature Plum pulse — fires once, no repeat ───────────────────── */
+  /* Used by FrameworkSection PhaseIcon when Signature (index 4) activates. */
+  @keyframes noea-pulse {
+    from { transform: scale(1);   opacity: 1; }
+    to   { transform: scale(1.8); opacity: 0; }
+  }
+
+  /* ── Slow-rotate — aperture mark decoration ─────────────────────────── */
+  /* Full 360° over 120s. Should read as STILL unless stared at.           */
+  .slow-rotate {
+    animation: slowRotate 120s linear infinite;
+    transform-origin: center center;
+  }
+  @keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── Logo spinner — Fix 11: replaces generic ring spinners ──────────── */
+  /* 2.5s per full rotation, linear, infinite.                             */
+  .noea-logo-spin {
+    animation: noeaLogoSpin 2.5s linear infinite;
+    transform-origin: center center;
+    display: block;
+  }
+  @keyframes noeaLogoSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── Grain overlay — full-page fixed ────────────────────────────────── */
+  /* Sits above all backgrounds; opacity ~3%; mix-blend-mode: overlay.     */
+  /* Implemented as a fixed pseudo-element on the grain wrapper div.        */
+  .grain-overlay {
+    position:   fixed;
+    inset:      0;
+    z-index:    9999;
+    pointer-events: none;
+    opacity:    0.03;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NOEA Landing — Responsive layout classes
+   Breakpoints: mobile 0–639px, tablet 640–1023px, desktop 1024px+
+   All values match the spec exactly — do not approximate.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Header heights ───────────────────────────────────────────────────────── */
+.landing-header {
+  height: 56px;  /* mobile default */
+}
+@media (min-width: 640px) {
+  .landing-header { height: 72px; }
+}
+
+/* ── Header logo — wordmark, sized up per logo rule ─────────────────────── */
+.landing-header-logo {
+  height: 36px;  /* mobile */
+}
+@media (min-width: 640px) {
+  .landing-header-logo { height: 40px; }
+}
+
+/* ── Header "Get started" button ─────────────────────────────────────────── */
+.landing-btn-header {
+  padding:   8px 16px;  /* mobile */
+  font-size: 14px;
+}
+@media (min-width: 640px) {
+  .landing-btn-header { padding: 10px 20px; }
+}
+
+/* ── Hero section — full viewport height, flex-centered ─────────────────── */
+/* Padding-top/bottom removed — vertical centering handled by flexbox.       */
+/* Horizontal padding stays. Min-height set inline on the element.           */
+.landing-hero {
+  padding-top:    64px;   /* fallback breathing room, overridden by flex */
+  padding-bottom: 64px;
+}
+@media (min-width: 640px) {
+  .landing-hero {
+    padding-top:    80px;
+    padding-bottom: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  .landing-hero {
+    padding-top:    80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* ── Hero headline ───────────────────────────────────────────────────────── */
+.landing-h1 {
+  font-size:   32px;   /* mobile */
+  line-height: 1.05;
+  max-width:   720px;
+}
+@media (min-width: 640px) {
+  .landing-h1 { font-size: 48px; }
+}
+@media (min-width: 1024px) {
+  .landing-h1 { font-size: 64px; }
+}
+
+/* ── Hero subhead ────────────────────────────────────────────────────────── */
+.landing-subhead {
+  font-size:   16px;   /* mobile */
+  line-height: 1.5;
+  max-width:   560px;
+}
+@media (min-width: 640px) {
+  .landing-subhead { font-size: 18px; }
+}
+
+/* ── Hero CTA button ─────────────────────────────────────────────────────── */
+.landing-btn-hero {
+  padding:   12px 22px;  /* mobile */
+  font-size: 15px;
+}
+@media (min-width: 640px) {
+  .landing-btn-hero { padding: 14px 28px; }
+}
+
+/* ── Tech credibility strip ──────────────────────────────────────────────── */
+.landing-tech-strip {
+  display:        flex;
+  flex-wrap:      wrap;
+  gap:            24px;  /* mobile: 2×2 wrapped */
+  justify-content:flex-start;
+}
+@media (min-width: 640px) {
+  .landing-tech-strip {
+    flex-wrap:      nowrap;
+    gap:            40px;
+  }
+}
+.landing-tech-strip span {
+  font-size:      13px;
+  font-family:    var(--font-utility);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color:          rgba(243, 238, 228, 0.50);
+  width:          calc(50% - 12px);  /* 2 per row on mobile */
+  white-space:    nowrap;
+}
+@media (min-width: 640px) {
+  .landing-tech-strip span { width: auto; }
+}
+
+/* ── Value grid (Section 4) ──────────────────────────────────────────────── */
+.landing-value-grid {
+  display:               grid;
+  grid-template-columns: 1fr;     /* mobile */
+  gap:                   32px;
+  padding-top:           56px;
+  padding-bottom:        56px;
+}
+@media (min-width: 640px) {
+  .landing-value-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap:                   24px;
+    padding-top:           72px;
+    padding-bottom:        72px;
+  }
+}
+@media (min-width: 1024px) {
+  .landing-value-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap:                   32px;
+    padding-top:           100px;
+    padding-bottom:        100px;
+  }
+}
+
+/* ── Framework section padding ───────────────────────────────────────────── */
+.landing-framework-padding {
+  padding-left:  1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ── Footer link hover ───────────────────────────────────────────────────── */
+.footer-link:hover {
+  color: rgba(237,231,218,0.80) !important;
+}
+
+/* ── Footer columns grid — Fix 6 ─────────────────────────────────────────── */
+.landing-footer-grid {
+  display:               grid;
+  grid-template-columns: 1fr;           /* mobile: stacked */
+  gap:                   2.5rem;
+}
+@media (min-width: 640px) {
+  .landing-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap:                   2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .landing-footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;  /* brand wide + 3 equal columns */
+    gap:                   3rem;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NOEA App Sidebar + Main content layout
+   Sidebar is position:fixed — main content needs a matching left margin.
+   Breakpoints: desktop ≥1024px = 260px, tablet 768–1023px = 220px,
+   mobile <768px = 64px (icon rail, collapsed)
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Sidebar width */
+.noea-sidebar {
+  width: 64px;  /* mobile / collapsed default */
+}
+@media (min-width: 768px) {
+  .noea-sidebar { width: 220px; }
+}
+@media (min-width: 1024px) {
+  .noea-sidebar { width: 260px; }
+}
+
+/* Main content offset */
+.noea-main-content {
+  margin-left: 64px;   /* mobile */
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--noea-ink);
+  color: var(--noea-ink-text);
+}
+@media (min-width: 768px) {
+  .noea-main-content { margin-left: 220px; }
+}
+@media (min-width: 1024px) {
+  .noea-main-content { margin-left: 260px; }
+}
+
+/* Sidebar link hover */
+.noea-sidebar-navlink:hover {
+  background: rgba(243,238,228,0.07) !important;
+  color:      var(--noea-ink-text) !important;
+}
+
+/* New project button hover */
+.noea-sidebar-new-btn:hover {
+  background: var(--noea-verdigris-hover) !important;
+}
+
+/* Project row hover */
+.noea-sidebar-project-row:hover {
+  background: rgba(20,21,28,1) !important;
+}
+
+/* Sign out button hover */
+.noea-signout-btn:hover {
+  color:      rgba(243,238,228,0.80) !important;
+  background: rgba(243,238,228,0.07) !important;
+}
+
+/* ── Sample grid — 1-col on mobile ──────────────────────────────────────── */
+@media (max-width: 639px) {
+  .noea-sample-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── Shape grid — 1-col on mobile ───────────────────────────────────────── */
+@media (max-width: 767px) {
+  .noea-shape-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── Iteration thumbnail hover ───────────────────────────────────────────── */
+.noea-iteration-thumb:hover { border-color: rgba(243,238,228,0.30) !important; }
+
+/* ── Image candidate hover ───────────────────────────────────────────────── */
+.noea-image-candidate:hover { border-color: rgba(243,238,228,0.15) !important; }
+.noea-image-candidate:hover .noea-candidate-bar { opacity: 1 !important; }
+
+/* ── Project card hover ──────────────────────────────────────────────────── */
+.noea-project-card:hover {
+  border-color: rgba(243,238,228,0.18) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ── Primary / secondary flow buttons ───────────────────────────────────── */
+.noea-btn-primary:hover  { background: var(--noea-verdigris-hover) !important; }
+.noea-btn-secondary:hover { border-color: rgba(243,238,228,0.35) !important; color: var(--noea-ink-text) !important; }
+
+/* ── Reference image remove button — show on parent hover ───────────────── */
+div:hover > .noea-remove-ref { opacity: 1 !important; }
+
+/* ── Signature strength bar — page-load animation ───────────────────────── */
+@keyframes noea-strength-fill {
+  from { width: 0; }
+  to   { width: var(--noea-strength-target); }
+}
+.noea-strength-bar {
+  animation: noea-strength-fill 800ms ease-out 200ms both;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NOEA Product Flow — shared input / form field styles
+   Applied across Sense, Shape, and any other flow form.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Global text input / textarea ────────────────────────────────────────── */
+.noea-input {
+  width:          100%;
+  background:     var(--noea-ink-surface);
+  border:         1px solid rgba(243,238,228,0.15);
+  border-radius:  8px;
+  padding:        12px;
+  font-family:    var(--font-body);
+  font-size:      14px;
+  color:          var(--noea-ink-text);
+  outline:        none;
+  transition:     border-color 150ms ease, box-shadow 150ms ease;
+  resize:         none;
+}
+.noea-input::placeholder {
+  color: rgba(237,231,218,0.40);
+}
+.noea-input:focus {
+  border-color: var(--noea-verdigris);
+  box-shadow:   0 0 0 2px rgba(79,122,108,0.18);
+}
+.noea-input:disabled {
+  opacity: 0.50;
+  cursor:  not-allowed;
+}
+
+/* ── Select dropdown ─────────────────────────────────────────────────────── */
+.noea-select {
+  width:          100%;
+  background:     var(--noea-ink-surface);
+  border:         1px solid rgba(243,238,228,0.15);
+  border-radius:  8px;
+  padding:        10px 12px;
+  font-family:    var(--font-body);
+  font-size:      13px;
+  color:          var(--noea-ink-text);
+  outline:        none;
+  appearance:     none;
+  cursor:         pointer;
+  transition:     border-color 150ms ease, box-shadow 150ms ease;
+  /* Custom caret via SVG background */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='rgba(237,231,218,0.40)' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:   no-repeat;
+  background-position: right 12px center;
+  padding-right:  36px;
+}
+.noea-select:focus {
+  border-color: var(--noea-verdigris);
+  box-shadow:   0 0 0 2px rgba(79,122,108,0.18);
+}
+.noea-select:disabled {
+  opacity: 0.50;
+  cursor:  not-allowed;
+}
+/* Force option background in dark context */
+.noea-select option {
+  background: var(--noea-ink-surface);
+  color:      var(--noea-ink-text);
+}
+
+/* ── Range slider (Verdigris fill, Bone handle) ──────────────────────────── */
+/* Cross-browser custom slider — requires JS to update --fill CSS property.  */
+.noea-slider {
+  -webkit-appearance: none;
+  appearance:         none;
+  width:              100%;
+  height:             6px;
+  border-radius:      99px;
+  background:         rgba(243,238,228,0.10);
+  outline:            none;
+  cursor:             pointer;
+  transition:         opacity 150ms ease;
+}
+.noea-slider:disabled {
+  opacity: 0.50;
+  cursor:  not-allowed;
+}
+/* Webkit thumb */
+.noea-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance:         none;
+  width:              16px;
+  height:             16px;
+  border-radius:      50%;
+  background:         var(--noea-ink-surface);
+  border:             2px solid rgba(237,231,218,0.70);
+  cursor:             pointer;
+  transition:         border-color 150ms ease, transform 150ms ease;
+  box-shadow:         0 1px 4px rgba(0,0,0,0.30);
+}
+.noea-slider::-webkit-slider-thumb:hover {
+  border-color: var(--noea-verdigris);
+  transform:    scale(1.15);
+}
+/* Firefox thumb */
+.noea-slider::-moz-range-thumb {
+  width:        16px;
+  height:       16px;
+  border-radius:50%;
+  background:   var(--noea-ink-surface);
+  border:       2px solid rgba(237,231,218,0.70);
+  cursor:       pointer;
+}
+/* Verdigris fill track — webkit only (uses gradient trick) */
+.noea-slider-track-fill {
+  /* Wrapper: renders the colored portion of the track as a gradient */
+  background: linear-gradient(
+    to right,
+    var(--noea-verdigris) 0%,
+    var(--noea-verdigris) var(--fill, 50%),
+    rgba(243,238,228,0.10) var(--fill, 50%),
+    rgba(243,238,228,0.10) 100%
+  );
+}
+
+/* ── Chip pill (Mood / Style selector) ───────────────────────────────────── */
+.noea-chip {
+  display:        inline-flex;
+  align-items:    center;
+  padding:        6px 14px;
+  border-radius:  99px;
+  border:         1px solid rgba(243,238,228,0.15);
+  background:     var(--noea-ink-surface);
+  font-family:    var(--font-body);
+  font-size:      13px;
+  font-weight:    400;
+  color:          rgba(237,231,218,0.65);
+  cursor:         pointer;
+  transition:     background 150ms ease, border-color 150ms ease, color 150ms ease;
+  white-space:    nowrap;
+  user-select:    none;
+}
+.noea-chip:hover {
+  border-color: rgba(237,231,218,0.30);
+  color:        var(--noea-ink-text);
+}
+.noea-chip[data-selected="true"],
+.noea-chip.selected {
+  background:   var(--noea-verdigris);
+  border-color: var(--noea-verdigris);
+  color:        #FFFFFF;
+}
+
+/* ── Section field label ─────────────────────────────────────────────────── */
+.noea-field-label {
+  font-family:    var(--font-utility);
+  font-size:      11px;
+  font-weight:    500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color:          rgba(237,231,218,0.70);
+  display:        block;
+  margin-bottom:  8px;
+}
+
+/* ── Dropzone ────────────────────────────────────────────────────────────── */
+.noea-dropzone {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content:center;
+  gap:            8px;
+  border:         1px dashed rgba(237,231,218,0.20);
+  border-radius:  8px;
+  padding:        2rem 1.5rem;
+  cursor:         pointer;
+  transition:     border-color 150ms ease, background 150ms ease;
+  background:     transparent;
+}
+.noea-dropzone:hover, .noea-dropzone[data-dragover="true"] {
+  border-color: var(--noea-verdigris);
+  background:   rgba(79,122,108,0.06);
+}
+.noea-dropzone[data-disabled="true"] {
+  pointer-events: none;
+  opacity:        0.50;
+}
+
+/* ── Flow phase page header ──────────────────────────────────────────────── */
+.noea-phase-header {
+  display:       flex;
+  align-items:   flex-start;
+  justify-content: space-between;
+  gap:           1.5rem;
+  padding-bottom:1.25rem;
+  border-bottom: 1px solid rgba(243,238,228,0.08);
+  margin-bottom: 2rem;
+}
+
+/* ── Plum callout (Signature delta) ──────────────────────────────────────── */
+.noea-plum-callout {
+  border-left:  4px solid var(--noea-plum);
+  background:   var(--noea-ink-surface);
+  border-radius:0 8px 8px 0;
+  padding:      12px 16px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NOEA Landing page utilities
+   These classes are used only in app/page.tsx (the logged-out landing).
+   They rely on --noea-* tokens defined in lib/tokens.css.
+───────────────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* ── Typography helpers ──────────────────────────────────────────────── */
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-utility {
+    font-family: var(--font-utility);
+  }
+
+  /* ── Nav "Sign in" link (landing header) ────────────────────────────── */
+  /* Pure CSS hover — no event handlers, safe in a Server Component.       */
+  .landing-nav-signin {
+    font-family:    var(--font-body);
+    font-size:      0.875rem;
+    font-weight:    400;
+    color:          var(--noea-ink-muted);
+    text-decoration: none;
+    padding:        0.375rem 0.75rem;
+    border-radius:  0.375rem;
+    transition:     color 150ms ease;
+  }
+  .landing-nav-signin:hover {
+    color: var(--noea-ink-text);
+  }
+  .landing-nav-signin:focus-visible {
+    outline:        2px solid var(--noea-verdigris);
+    outline-offset: 3px;
+  }
+
+  /* ── Verdigris button ────────────────────────────────────────────────── */
+  /* Used for the landing page primary CTA only — not the app Button        */
+  /* component (which uses the shadcn primary token).                        */
+  .btn-verdigris {
+    display:         inline-flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             0.5rem;
+    padding:         0.75rem 2rem;
+    background:      var(--noea-verdigris);
+    color:           var(--noea-verdigris-text);
+    font-family:     var(--font-body);
+    font-size:       0.9375rem;
+    font-weight:     500;
+    letter-spacing:  0.01em;
+    border-radius:   0.5rem;
+    border:          none;
+    cursor:          pointer;
+    text-decoration: none;
+    transition:      background var(--noea-duration) var(--noea-ease),
+                     transform   var(--noea-duration) var(--noea-ease);
+  }
+  .btn-verdigris:hover {
+    background: var(--noea-verdigris-hover);
+    transform:  translateY(-1px);
+  }
+  .btn-verdigris:focus-visible {
+    outline:        2px solid var(--noea-verdigris);
+    outline-offset: 3px;
+  }
+  .btn-verdigris:active {
+    transform: translateY(0);
+  }
+
+  /* ── Ghost button (landing secondary) ───────────────────────────────── */
+  .btn-ghost-bone {
+    display:         inline-flex;
+    align-items:     center;
+    padding:         0.75rem 1.5rem;
+    background:      transparent;
+    color:           var(--noea-ink-text);
+    font-family:     var(--font-body);
+    font-size:       0.9375rem;
+    font-weight:     400;
+    border:          1px solid rgba(237, 231, 218, 0.25);
+    border-radius:   0.5rem;
+    cursor:          pointer;
+    text-decoration: none;
+    transition:      border-color var(--noea-duration) var(--noea-ease),
+                     color        var(--noea-duration) var(--noea-ease);
+  }
+  .btn-ghost-bone:hover {
+    border-color: rgba(237, 231, 218, 0.55);
+    color:        var(--noea-ink-text);
+  }
+  .btn-ghost-bone:focus-visible {
+    outline:        2px solid var(--noea-verdigris);
+    outline-offset: 3px;
+  }
+
+  /* ── Landing section divider line ────────────────────────────────────── */
+  .landing-divider {
+    height:     1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(237, 231, 218, 0.15) 20%,
+      rgba(237, 231, 218, 0.15) 80%,
+      transparent
+    );
+  }
+
+  /* ── Fade-up entrance (landing sections) ────────────────────────────── */
+  .fade-up {
+    animation: fadeUp 0.5s var(--noea-ease) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+}
